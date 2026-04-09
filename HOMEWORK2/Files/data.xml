@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<data>
+    <drugs>
+        <drug>
+            <name>Кокаин</name>
+            <type>Стимулятор</type>
+            <origin>Растительный</origin>
+            <status>Запрещён</status>
+            <effects>
+                <short_term>Эйфория</short_term>
+                <long_term>Зависимость</long_term>
+            </effects>
+            <risks>
+                <level>Высокий</level>
+                <overdose>true</overdose>
+            </risks>
+        </drug>
+        <drug>
+            <name>Марихуана</name>
+            <type>Каннабиноид</type>
+            <origin>Растительный</origin>
+            <status>Запрещён</status>
+            <effects>
+                <short_term>Доброта</short_term>
+                <long_term>Привыкание</long_term>
+            </effects>
+            <risks>
+                <level>Средний</level>
+                <overdose>false</overdose>
+            </risks>
+        </drug>
+        <drug>
+            <name>Насвай</name>
+            <type>Насвай</type>
+            <origin>Растительный</origin>
+            <status>Разрешён</status>
+            <effects>
+                <short_term>Воспаления языка</short_term>
+                <long_term>Отклонение в развитии</long_term>
+            </effects>
+            <risks>
+                <level>Высокий</level>
+                <overdose>false</overdose>
+            </risks>
+        </drug>
+    </drugs>
+
+    <effects_list>
+        <effect>
+            <name>Эйфория</name>
+            <description>Состояние интенсивного удовольствия и благополучия.</description>
+            <details>
+                <duration>Кратковременный (20-60 мин)</duration>
+                <intensity>Высокая</intensity>
+                <onset>Мгновенный</onset>
+            </details>
+            <medical_info>
+                <mechanism>Блокировка обратного захвата дофамина</mechanism>
+                <curability>Излечима после прекращения действия</curability>
+            </medical_info>
+        </effect>
+        <effect>
+            <name>Зависимость</name>
+            <description>Хроническое заболевание с компульсивным поиском вещества.</description>
+            <details>
+                <duration>Пожизненная (хроническая)</duration>
+                <intensity>Критическая</intensity>
+                <onset>Постепенная</onset>
+            </details>
+            <medical_info>
+                <mechanism>Изменение структуры мозга и рецепторов</mechanism>
+                <curability>Частично излечима при длительной терапии</curability>
+            </medical_info>
+        </effect>
+        <effect>
+            <name>Доброта</name>
+            <description>Повышенная общительность и расслабленность.</description>
+            <details>
+                <duration>Средняя (1-3 часа)</duration>
+                <intensity>Средняя</intensity>
+                <onset>Через 10-15 минут</onset>
+            </details>
+            <medical_info>
+                <mechanism>Воздействие на каннабиноидные рецепторы</mechanism>
+                <curability>Полностью излечима</curability>
+            </medical_info>
+        </effect>
+        <effect>
+            <name>Привыкание</name>
+            <description>Развитие толерантности, требующее увеличения дозы.</description>
+            <details>
+                <duration>Долгосрочная</duration>
+                <intensity>Высокая</intensity>
+                <onset>При регулярном употреблении</onset>
+            </details>
+            <medical_info>
+                <mechanism>Снижение чувствительности рецепторов</mechanism>
+                <curability>Излечимо после периода воздержания</curability>
+            </medical_info>
+        </effect>
+        <effect>
+            <name>Воспаления языка</name>
+            <description>Раздражение и язвы слизистой оболочки рта.</description>
+            <details>
+                <duration>Острая фаза (несколько дней)</duration>
+                <intensity>Средняя/Высокая</intensity>
+                <onset>Сразу после употребления</onset>
+            </details>
+            <medical_info>
+                <mechanism>Химический ожог щелочью</mechanism>
+                <curability>Излечимо при отказе от вещества</curability>
+            </medical_info>
+        </effect>
+        <effect>
+            <name>Отклонение в развитии</name>
+            <description>Нарушение физического и умственного роста.</description>
+            <details>
+                <duration>Перманентная</duration>
+                <intensity>Критическая</intensity>
+                <onset>Долгосрочное накопление</onset>
+            </details>
+            <medical_info>
+                <mechanism>Токсическое воздействие на растущие ткани</mechanism>
+                <curability>Неизлечима</curability>
+            </medical_info>
+        </effect>
+    </effects_list>
+
+    <risks>
+        <risk>
+            <level>Высокий</level>
+            <description>Высокий риск летального исхода и повреждений органов.</description>
+            <statistics>
+                <probability>70-90%</probability>
+                <mortality_rate>Высокая</mortality_rate>
+            </statistics>
+            <consequences>
+                <physical>Отказ почек, печени, сердца</physical>
+                <mental>Психозы, деменция</mental>
+            </consequences>
+        </risk>
+        <risk>
+            <level>Средний</level>
+            <description>Умеренный риск при регулярном употреблении.</description>
+            <statistics>
+                <probability>40-60%</probability>
+                <mortality_rate>Низкая</mortality_rate>
+            </statistics>
+            <consequences>
+                <physical>Проблемы с дыханием, иммунитетом</physical>
+                <mental>Апатия, снижение мотивации</mental>
+            </consequences>
+        </risk>
+        <risk>
+            <level>Низкий</level>
+            <description>Минимальный риск при однократном употреблении.</description>
+            <statistics>
+                <probability>10-30%</probability>
+                <mortality_rate>Крайне низкая</mortality_rate>
+            </statistics>
+            <consequences>
+                <physical>Легкое недомогание</physical>
+                <mental>Временное изменение настроения</mental>
+            </consequences>
+        </risk>
+    </risks>
+</data>
