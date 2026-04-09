@@ -85,52 +85,89 @@ namespace JSONForm
         private void MainTree_AfterSelect_1(object sender, TreeViewEventArgs e)
         {
             string selectedNode = MainTree.SelectedNode!.Text;
+            string parentOfSelectedNode = MainTree.SelectedNode!.Level > 0
+                ? MainTree.SelectedNode!.Parent!.Text : "";
 
-            if (selectedNode == "Наркотики" && drugsList != null)
+            if (MainTree.SelectedNode.Level == 0)
             {
-                MainGrid.DataSource = drugsList;
 
-                MainGrid.Columns["name"]!.HeaderText = "Название";
-                MainGrid.Columns["type"]!.HeaderText = "Тип";
-                MainGrid.Columns["origin"]!.HeaderText = "Происхождение";
-                MainGrid.Columns["status"]!.HeaderText = "Статус";
-                if (MainGrid.Columns.Contains("effects"))
+                if (selectedNode == "Наркотики" && drugsList != null)
                 {
-                    MainGrid.Columns.Remove("effects");
+                    MainGrid.DataSource = drugsList;
+
+                    if (MainGrid.Columns.Contains("effects"))
+                    {
+                        MainGrid.Columns.Remove("effects");
+                    }
+                    if (MainGrid.Columns.Contains("risks"))
+                    {
+                        MainGrid.Columns.Remove("risks");
+                    }
                 }
-                if (MainGrid.Columns.Contains("risks"))
+                else if (selectedNode == "Эффекты" && effectsList != null)
                 {
-                    MainGrid.Columns.Remove("risks");
+                    MainGrid.DataSource = effectsList;
+
+                    if (MainGrid.Columns.Contains("details"))
+                    {
+                        MainGrid.Columns.Remove("details");
+                    }
+                    if (MainGrid.Columns.Contains("medical_info"))
+                    {
+                        MainGrid.Columns.Remove("medical_info");
+                    }
+                }
+                else if (selectedNode == "Риски" && effectsList != null)
+                {
+                    MainGrid.DataSource = risksList;
+
+                    if (MainGrid.Columns.Contains("statistics"))
+                    {
+                        MainGrid.Columns.Remove("statistics");
+                    }
+                    if (MainGrid.Columns.Contains("consequences"))
+                    {
+                        MainGrid.Columns.Remove("consequences");
+                    }
                 }
             }
-            else if (selectedNode == "Эффекты" && effectsList != null)
+            else if (MainTree.SelectedNode.Level == 1)
             {
-                MainGrid.DataSource = effectsList;
-
-                MainGrid.Columns["name"]!.HeaderText = "Название";
-                MainGrid.Columns["description"]!.HeaderText = "Описание";
-                if (MainGrid.Columns.Contains("details"))
+                if (parentOfSelectedNode == "Наркотики")
                 {
-                    MainGrid.Columns.Remove("details");
+                    MainGrid.DataSource = drugsList.Where(a => a.name == selectedNode).ToList();
+                    if (MainGrid.Columns.Contains("effects"))
+                    {
+                        MainGrid.Columns.Remove("effects");
+                    }
+                    if (MainGrid.Columns.Contains("risks"))
+                    {
+                        MainGrid.Columns.Remove("risks");
+                    }
                 }
-                if (MainGrid.Columns.Contains("medical_info"))
+                else if (parentOfSelectedNode == "Эффекты")
                 {
-                    MainGrid.Columns.Remove("medical_info");
+                    MainGrid.DataSource = effectsList.Where(a => a.name == selectedNode).ToList();
+                    if (MainGrid.Columns.Contains("details"))
+                    {
+                        MainGrid.Columns.Remove("details");
+                    }
+                    if (MainGrid.Columns.Contains("medical_info"))
+                    {
+                        MainGrid.Columns.Remove("medical_info");
+                    }
                 }
-            }
-            else if (selectedNode == "Риски" && effectsList != null)
-            {
-                MainGrid.DataSource = risksList;
-
-                MainGrid.Columns["level"]!.HeaderText = "Уровень опасности";
-                MainGrid.Columns["description"]!.HeaderText = "Описание";
-                if (MainGrid.Columns.Contains("statistics"))
+                else if (parentOfSelectedNode == "Риски")
                 {
-                    MainGrid.Columns.Remove("statistics");
-                }
-                if (MainGrid.Columns.Contains("consequences"))
-                {
-                    MainGrid.Columns.Remove("consequences");
+                    MainGrid.DataSource = risksList.Where(a => a.level == selectedNode).ToList();
+                    if (MainGrid.Columns.Contains("statistics"))
+                    {
+                        MainGrid.Columns.Remove("statistics");
+                    }
+                    if (MainGrid.Columns.Contains("consequences"))
+                    {
+                        MainGrid.Columns.Remove("consequences");
+                    }
                 }
             }
         }

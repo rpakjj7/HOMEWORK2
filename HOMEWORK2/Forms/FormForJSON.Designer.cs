@@ -34,6 +34,7 @@
             pictureBox1 = new PictureBox();
             MainTree = new TreeView();
             Backbtn = new Button();
+            panel1 = new Panel();
             ((System.ComponentModel.ISupportInitialize)MainGrid).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
@@ -52,11 +53,11 @@
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             MainGrid.DefaultCellStyle = dataGridViewCellStyle1;
-            MainGrid.Location = new Point(396, 2);
+            MainGrid.Location = new Point(408, 2);
             MainGrid.Name = "MainGrid";
             MainGrid.ReadOnly = true;
             MainGrid.RowHeadersWidth = 51;
-            MainGrid.Size = new Size(404, 447);
+            MainGrid.Size = new Size(392, 447);
             MainGrid.TabIndex = 0;
             // 
             // Loadbtn
@@ -97,11 +98,21 @@
             Backbtn.UseVisualStyleBackColor = true;
             Backbtn.Click += Backbtn_Click_1;
             // 
+            // panel1
+            // 
+            panel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            panel1.BackColor = SystemColors.Highlight;
+            panel1.Location = new Point(384, 2);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(10, 467);
+            panel1.TabIndex = 9;
+            // 
             // FormForJSON
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(panel1);
             Controls.Add(Backbtn);
             Controls.Add(MainTree);
             Controls.Add(pictureBox1);
@@ -122,5 +133,6 @@
         private PictureBox pictureBox1;
         private TreeView MainTree;
         private Button Backbtn;
+        private Panel panel1;
     }
 }
